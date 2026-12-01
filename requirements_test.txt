@@ -1,4 +1,4 @@
-homeassistant==2026.10.4
+homeassistant==2026.11.3
 home-assistant-frontend==20260930.5
 pytest-homeassistant-custom-component==0.13.375
 pytest-cov
