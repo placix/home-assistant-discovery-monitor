@@ -4,6 +4,12 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    groups:
+      home-assistant-test-stack:
+        patterns:
+          - homeassistant
+          - home-assistant-frontend
+          - pytest-homeassistant-custom-component
   - package-ecosystem: github-actions
     directory: /
     schedule:
