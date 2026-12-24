@@ -1,7 +1,7 @@
 # The fixture package pins Home Assistant Core exactly; do not override it here.
 # Match the component manifests of that Core release.
-habluetooth==7.1.2
-home-assistant-frontend==20260930.5
+habluetooth==10.0.1
+home-assistant-frontend==20261125.7
 pytest-homeassistant-custom-component==0.13.375
 pytest-cov
 ruff
