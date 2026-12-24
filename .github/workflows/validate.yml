@@ -38,14 +38,15 @@ jobs:
           from packaging.requirements import Requirement
           import homeassistant
 
-          # Frontend requirements live in HA's component manifest, not in its
-          # wheel metadata. pip check alone cannot detect an incompatible pin.
-          manifest = Path(homeassistant.__file__).parent / "components/frontend/manifest.json"
-          for value in json.loads(manifest.read_text())["requirements"]:
-              requirement = Requirement(value)
-              installed = version(requirement.name)
+          # pip check cannot enforce pins from HA component manifests.
+          root = Path(homeassistant.__file__).parent / "components"
+          for domain, package in (("frontend", "home-assistant-frontend"), ("bluetooth", "habluetooth")):
+              manifest = json.loads((root / domain / "manifest.json").read_text())
+              requirements = {req.name: req for req in map(Requirement, manifest["requirements"])}
+              requirement = requirements[package]
+              installed = version(package)
               if installed not in requirement.specifier:
-                  raise SystemExit(f"Incompatible frontend: installed {installed}, expected {requirement}")
+                  raise SystemExit(f"Incompatible {package}: installed {installed}, expected {requirement}")
               print(f"Home Assistant {version('homeassistant')}: {requirement} verified")
           PY
       - name: Run Ruff
